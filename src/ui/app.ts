@@ -1,4 +1,5 @@
 import { GAMES_PATH, QUIZ_BASE_PATH } from '../config';
+import { introCopy } from '../meta';
 import {
   QUIZZES,
   QUIZ_SLUGS,
@@ -308,14 +309,6 @@ export class QuizApp {
     return Math.round((this.state.answers.length / total) * 100);
   }
 
-  private introCopy(): string {
-    if (this.quiz.intro !== undefined) {
-      return this.quiz.intro;
-    }
-    const total = this.quiz.questions.length;
-    return `${total} ${total === 1 ? 'question' : 'questions'} on ${this.quiz.subject}, as put to ${this.quiz.expertName} on Mastermind. Type your answers — close enough counts.`;
-  }
-
   private render(): void {
     const previousScreen = this.previousScreen;
     let content = '';
@@ -394,7 +387,7 @@ export class QuizApp {
       <section class="screen intro" aria-labelledby="intro-title">
         <p class="kicker">Specialist subject</p>
         <h1 id="intro-title" class="screen-title">${escapeHtml(this.quiz.subject)}</h1>
-        <p class="lead">${escapeHtml(this.introCopy())}</p>
+        <p class="lead">${escapeHtml(introCopy(this.quiz))}</p>
         <p class="meta">
           <span>${total} questions</span>
           <span aria-hidden="true">·</span>

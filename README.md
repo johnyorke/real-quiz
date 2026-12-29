@@ -20,6 +20,15 @@ the whole app from source, so no workflow changes are needed for a new quiz.
 To feature it on the games page, add an entry in `Sources/SiteContent.swift`
 in `johnyorke/blog`.
 
+## Link previews
+
+Each built page gets its own `<title>`, description, canonical URL, Open Graph
+and Twitter tags, generated from the quiz data by the Vite plugin, so shared
+links (iMessage, Slack, etc.) show the quiz rather than the app shell. The
+preview images live in `public/og/` at 1200×630: `real-quiz.png` is the
+fallback, and `og/<slug>.png` is used when present. A new quiz works without a
+custom image; add one to give its links a dedicated card.
+
 ## Development
 
 ```sh
