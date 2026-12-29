@@ -409,7 +409,7 @@ body {
 }
 
 .override {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 /* ---------- Buttons ---------- */
@@ -454,6 +454,12 @@ body {
 .btn-primary {
   background: var(--ink);
   color: #fff;
+}
+
+.btn-secondary {
+  border-color: var(--line-strong);
+  background: var(--wash);
+  color: var(--ink);
 }
 
 .btn-primary:active {
@@ -643,6 +649,11 @@ body {
 
   .btn-primary:hover {
     background: #000;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--ink);
+    background: #ececec;
   }
 
   .btn-outline:hover {

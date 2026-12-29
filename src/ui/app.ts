@@ -481,7 +481,7 @@ export class QuizApp {
         : ' is-wrong';
     const override =
       !record.correct && !record.passed
-        ? `<button type="button" class="btn btn-text override" data-action="override">
+        ? `<button type="button" class="btn btn-secondary override" data-action="override">
             That was right — count it
           </button>`
         : '';
