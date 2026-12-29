@@ -10,6 +10,8 @@ export interface Question {
 export interface Quiz {
   id: string;
   subject: string;
+  /** Optional intro copy; a generic line is generated when omitted. */
+  intro?: string;
   source: string;
   /** The contestant whose round these questions came from. */
   expertName: string;

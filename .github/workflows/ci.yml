@@ -26,4 +26,4 @@ jobs:
       - name: Trigger blog deploy
         env:
           GH_TOKEN: ${{ secrets.BLOG_DISPATCH_TOKEN }}
-        run: gh api repos/johnyorke/blog/dispatches --method POST -f event_type=big-quiz-updated
+        run: gh api repos/johnyorke/blog/dispatches --method POST -f event_type=real-quiz-updated

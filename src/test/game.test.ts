@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { THE_OFFICE_QUIZ } from '../data/the-office';
+import { THE_OFFICE_QUIZ } from '../quizzes/the-office';
 import {
   comparisonFor,
   createQuizState,

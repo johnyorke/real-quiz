@@ -8,6 +8,8 @@ import type { Quiz } from '../types';
 export const THE_OFFICE_QUIZ: Quiz = {
   id: 'the-office',
   subject: 'The Office',
+  intro:
+    'Ten questions on The Office (UK), as put to Jimi Famurewa in the 2026 Celebrity Mastermind Christmas special. Type your answers — close enough counts.',
   source: 'Celebrity Mastermind · BBC Two · 21 December 2026',
   expertName: 'Jimi Famurewa',
   expertScore: 8,
