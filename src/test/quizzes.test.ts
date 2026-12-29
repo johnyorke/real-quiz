@@ -20,6 +20,11 @@ describe('quiz registry', () => {
     expect(QUIZZES['only-fools-and-horses']?.id).toBe('only-fools-and-horses');
   });
 
+  it('registers tintin under its id', () => {
+    expect(QUIZ_SLUGS).toContain('tintin');
+    expect(QUIZZES['tintin']?.id).toBe('tintin');
+  });
+
   it('gives every quiz a URL-safe slug matching its key', () => {
     for (const slug of QUIZ_SLUGS) {
       const quiz = QUIZZES[slug];
@@ -84,6 +89,7 @@ describe('quiz registry', () => {
     expect(quizForSlug('only-fools-and-horses')?.subject).toBe(
       'Only Fools and Horses',
     );
+    expect(quizForSlug('tintin')?.subject).toBe('The Tintin Books of Hergé');
     expect(quizForSlug('foo')).toBeNull();
     expect(quizForSlug(null)).toBeNull();
     expect(quizForSlug('toString')).toBeNull();

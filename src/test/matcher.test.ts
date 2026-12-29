@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ONLY_FOOLS_AND_HORSES_QUIZ } from '../quizzes/only-fools-and-horses';
 import { THE_OFFICE_QUIZ } from '../quizzes/the-office';
+import { TINTIN_QUIZ } from '../quizzes/tintin';
 import type { Question } from '../types';
 import {
   canonicalAnswer,
@@ -206,5 +207,113 @@ describe('isAnswerCorrect — Only Fools and Horses accepts generous answers', (
 
   it.each(wrong)('%s rejects "%s"', (id, answer) => {
     expect(isAnswerCorrect(ofahQuestion(id), answer)).toBe(false);
+  });
+});
+
+function tintinQuestion(id: string): Question {
+  const found = TINTIN_QUIZ.questions.find((entry) => entry.id === id);
+  if (found === undefined) {
+    throw new Error(`Unknown Tintin question: ${id}`);
+  }
+  return found;
+}
+
+describe('isAnswerCorrect — Tintin accepts generous answers', () => {
+  const cases: Array<[string, string]> = [
+    ['cosmos-pictures', 'Rastapopoulos'],
+    ['cosmos-pictures', 'rastapopoulos'],
+    ['cosmos-pictures', 'Rastapopulos'],
+    ['cosmos-pictures', 'Roberto Rastapopoulos'],
+    ['black-island-assistant', 'Bob de Moor'],
+    ['black-island-assistant', 'bob de moor'],
+    ['black-island-assistant', 'De Moor'],
+    ['black-island-assistant', 'Bob DeMoor'],
+    ['black-island-assistant', 'Robert de Moor'],
+    ['publisher-1952', 'Casterman'],
+    ['publisher-1952', 'casterman'],
+    ['publisher-1952', 'Éditions Casterman'],
+    ['peruvian-orange-seller', 'Zorrino'],
+    ['peruvian-orange-seller', 'zorino'],
+    ['destination-moon-landmark', "Nelson's Column"],
+    ['destination-moon-landmark', 'nelsons column'],
+    ['destination-moon-landmark', 'Nelson Column'],
+    ['destination-moon-landmark', 'Nelson’s Column'],
+    ['blue-lotus-society', 'Sons of the Dragon'],
+    ['blue-lotus-society', 'sons of the dragon'],
+    ['blue-lotus-society', 'The Sons of the Dragon'],
+    ['blue-lotus-society', 'Sons of Dragon'],
+    ['klow-dinosaur', 'Diplodocus'],
+    ['klow-dinosaur', 'diplodocus'],
+    ['klow-dinosaur', 'a diplodocus'],
+    ['land-of-black-gold-radio', 'Radio Luxembourg'],
+    ['land-of-black-gold-radio', 'radio luxembourg'],
+    ['land-of-black-gold-radio', 'Luxembourg'],
+    ['land-of-black-gold-radio', 'Radio Luxemburg'],
+    ['sir-francis-king', 'Charles II'],
+    ['sir-francis-king', 'charles ii'],
+    ['sir-francis-king', 'Charles the Second'],
+    ['sir-francis-king', 'King Charles II'],
+    ['black-island-goat', 'Goat'],
+    ['black-island-goat', 'goat'],
+    ['black-island-goat', 'a goat'],
+    ['black-island-goat', 'Billy goat'],
+    ['explorers-on-the-moon', 'Sea of Nectar'],
+    ['explorers-on-the-moon', 'sea of nectar'],
+    ['explorers-on-the-moon', 'The Sea of Nectar'],
+    ['explorers-on-the-moon', 'Mare Nectaris'],
+  ];
+
+  it.each(cases)('%s accepts "%s"', (id, answer) => {
+    expect(isAnswerCorrect(tintinQuestion(id), answer)).toBe(true);
+  });
+
+  const wrong: Array<[string, string]> = [
+    ['cosmos-pictures', 'Cosmos Pictures'],
+    ['cosmos-pictures', 'Haddock'],
+    ['black-island-assistant', 'Hergé'],
+    ['publisher-1952', 'Methuen'],
+    ['publisher-1952', 'Penguin'],
+    ['peruvian-orange-seller', 'Snowy'],
+    ['destination-moon-landmark', 'Eiffel Tower'],
+    ['destination-moon-landmark', 'Big Ben'],
+    ['blue-lotus-society', 'Brothers of the Dragon'],
+    ['blue-lotus-society', 'Mitsuhirato'],
+    ['klow-dinosaur', 'Brontosaurus'],
+    ['klow-dinosaur', 'Stegosaurus'],
+    ['land-of-black-gold-radio', 'BBC Radio 4'],
+    ['land-of-black-gold-radio', 'Radio Monte Carlo'],
+    ['sir-francis-king', 'Henry VIII'],
+    ['sir-francis-king', 'James II'],
+    ['black-island-goat', 'Sheep'],
+    ['black-island-goat', 'Cow'],
+    ['explorers-on-the-moon', 'Sea of Tranquility'],
+    ['explorers-on-the-moon', 'Sea of Serenity'],
+  ];
+
+  it.each(wrong)('%s rejects "%s"', (id, answer) => {
+    expect(isAnswerCorrect(tintinQuestion(id), answer)).toBe(false);
+  });
+
+  it("reproduces James Clayton's 7/11 on-air round", () => {
+    const onAirAnswers = [
+      'Rastapopoulos', // correct
+      'Bob de Moor', // correct
+      'Methuen', // wrong — Casterman
+      'Zorrino', // correct
+      'Eiffel Tower', // wrong — Nelson's Column
+      'Brothers of the Dragon', // wrong — Sons of the Dragon
+      'Brontosaurus', // wrong — Diplodocus
+      'Radio Luxembourg', // correct
+      'Charles II', // correct
+      'Goat', // correct
+      'Sea of Nectar', // correct
+    ];
+
+    expect(onAirAnswers).toHaveLength(TINTIN_QUIZ.questions.length);
+    const correct = TINTIN_QUIZ.questions.filter((q, index) =>
+      isAnswerCorrect(q, onAirAnswers[index] ?? ''),
+    );
+    expect(correct).toHaveLength(TINTIN_QUIZ.expertScore);
+    expect(correct).toHaveLength(7);
   });
 });
