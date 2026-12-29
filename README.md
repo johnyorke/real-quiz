@@ -16,9 +16,9 @@ Live at <https://www.johnyorke.me/games/real-quiz/> (for example
 The build emits `/games/real-quiz/<slug>/` for every registered quiz and the
 index page at `/games/real-quiz/` lists them automatically. Pushing to `main`
 runs the tests and dispatches `real-quiz-updated` to the blog, which rebuilds
-the whole app from source, so no workflow changes are needed for a new quiz.
-To feature it on the games page, add an entry in `Sources/SiteContent.swift`
-in `johnyorke/blog`.
+the whole app from source, so no workflow or blog changes are needed for a new
+quiz. The blog's games page links once to the Real Quiz menu, which lists every
+registered quiz automatically.
 
 ## Link previews
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ELGAR_QUIZ } from '../quizzes/elgar';
 import { ONLY_FOOLS_AND_HORSES_QUIZ } from '../quizzes/only-fools-and-horses';
 import { THE_OFFICE_QUIZ } from '../quizzes/the-office';
 import { TINTIN_QUIZ } from '../quizzes/tintin';
@@ -314,6 +315,134 @@ describe('isAnswerCorrect — Tintin accepts generous answers', () => {
       isAnswerCorrect(q, onAirAnswers[index] ?? ''),
     );
     expect(correct).toHaveLength(TINTIN_QUIZ.expertScore);
+    expect(correct).toHaveLength(7);
+  });
+});
+
+function elgarQuestion(id: string): Question {
+  const found = ELGAR_QUIZ.questions.find((entry) => entry.id === id);
+  if (found === undefined) {
+    throw new Error(`Unknown Elgar question: ${id}`);
+  }
+  return found;
+}
+
+describe('isAnswerCorrect — Elgar accepts generous answers', () => {
+  const cases: Array<[string, string]> = [
+    ['broadheath', 'Broadheath'],
+    ['broadheath', 'broadheath'],
+    ['broadheath', 'Lower Broadheath'],
+    ['broadheath', 'Broad Heath'],
+    ['pollitzer', 'Adolf Pollitzer'],
+    ['pollitzer', 'Pollitzer'],
+    ['pollitzer', 'pollitzer'],
+    ['pollitzer', 'Adolph Pollitzer'],
+    ['pollitzer', 'Politzer'],
+    ['salut-damour', "Salut d'Amour"],
+    ['salut-damour', 'salut damour'],
+    ['salut-damour', "Salut d Amour"],
+    ['salut-damour', 'Salut'],
+    ['salut-damour', "Salut, d'Amour!"],
+    ['nimrod', 'Nimrod'],
+    ['nimrod', 'nimrod'],
+    ['nimrod', 'Variation IX'],
+    ['nimrod', 'Variation 9'],
+    ['gerontius-conductor', 'Hans Richter'],
+    ['gerontius-conductor', 'Richter'],
+    ['gerontius-conductor', 'richter'],
+    ['sanguine-fan', 'The Sanguine Fan'],
+    ['sanguine-fan', 'Sanguine Fan'],
+    ['sanguine-fan', 'sanguine fan'],
+    ['land-of-hope-and-glory', 'A. C. Benson'],
+    ['land-of-hope-and-glory', 'AC Benson'],
+    ['land-of-hope-and-glory', 'Arthur Benson'],
+    ['land-of-hope-and-glory', 'Arthur Christopher Benson'],
+    ['land-of-hope-and-glory', 'Benson'],
+    ['the-ark', 'The Ark'],
+    ['the-ark', 'ark'],
+    ['the-ark', 'Ark'],
+    ['arthur', 'Arthur'],
+    ['arthur', 'arthur'],
+    ['arthur', 'Arthur: A Tragedy'],
+    ['satanford', 'Satanford'],
+    ['satanford', 'satanford'],
+    ['satanford', 'Satan Ford'],
+    ['menuhin', 'Yehudi Menuhin'],
+    ['menuhin', 'Menuhin'],
+    ['menuhin', 'menuhin'],
+    ['menuhin', 'Yehudi'],
+    ['cello-concerto', 'Cello Concerto'],
+    ['cello-concerto', 'The Cello Concerto'],
+    ['cello-concerto', 'Elgar Cello Concerto'],
+    ['cello-concerto', 'Cello Concerto in E minor'],
+    ['cello-concerto', 'Cello'],
+    ['cello-concerto', "Elgar's Cello Concerto"],
+  ];
+
+  it.each(cases)('%s accepts "%s"', (id, answer) => {
+    expect(isAnswerCorrect(elgarQuestion(id), answer)).toBe(true);
+  });
+
+  const wrong: Array<[string, string]> = [
+    ['broadheath', 'Worcester'],
+    ['broadheath', 'Hereford'],
+    ['pollitzer', 'Paganini'],
+    ['pollitzer', 'Szigeti'],
+    ['salut-damour', 'Liebesgruss'],
+    ['salut-damour', "Love's Greeting"],
+    ['nimrod', 'Jaeger'],
+    ['nimrod', 'Enigma'],
+    ['gerontius-conductor', 'Coates'],
+    ['gerontius-conductor', 'Adrian Boult'],
+    ['gerontius-conductor', 'Stanford'],
+    ['sanguine-fan', 'Spanish Lady'],
+    ['sanguine-fan', 'The Spanish Lady'],
+    ['sanguine-fan', 'Pan and Echo'],
+    ['land-of-hope-and-glory', 'Elgar'],
+    ['land-of-hope-and-glory', 'Pomp and Circumstance'],
+    ['land-of-hope-and-glory', 'Parry'],
+    ['the-ark', 'The Shed'],
+    ['the-ark', 'The Cave'],
+    ['the-ark', 'Laboratory'],
+    ['arthur', 'For The Fallen'],
+    ['arthur', 'For the Fallen'],
+    ['arthur', 'Binyon'],
+    ['satanford', 'Beelzebub'],
+    ['satanford', 'Mephistopheles'],
+    ['menuhin', 'Heifetz'],
+    ['menuhin', 'Kreisler'],
+    ['menuhin', 'Isaac Stern'],
+    ['cello-concerto', 'Caractacus'],
+    ['cello-concerto', 'Violin Concerto'],
+    ['cello-concerto', 'Enigma Variations'],
+    ['cello-concerto', 'Sea Pictures'],
+  ];
+
+  it.each(wrong)('%s rejects "%s"', (id, answer) => {
+    expect(isAnswerCorrect(elgarQuestion(id), answer)).toBe(false);
+  });
+
+  it("reproduces Pam Douglas's 7/12 on-air round", () => {
+    const onAirAnswers = [
+      'Broadheath', // correct
+      'Pollitzer', // correct
+      "Salut d'Amour", // correct
+      'Nimrod', // correct
+      'Coates', // wrong — Hans Richter
+      'Spanish Lady', // wrong — The Sanguine Fan
+      'Benson', // correct
+      'The Ark', // correct
+      'For The Fallen', // wrong — Arthur
+      '', // passed — Satanford
+      'Menuhin', // correct
+      'Caractacus', // wrong — Cello Concerto
+    ];
+
+    expect(onAirAnswers).toHaveLength(ELGAR_QUIZ.questions.length);
+    const correct = ELGAR_QUIZ.questions.filter((q, index) =>
+      isAnswerCorrect(q, onAirAnswers[index] ?? ''),
+    );
+    expect(correct).toHaveLength(ELGAR_QUIZ.expertScore);
     expect(correct).toHaveLength(7);
   });
 });
