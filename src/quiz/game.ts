@@ -118,36 +118,36 @@ const TIERS: Array<{ minRatio: number; tier: Tier }> = [
   {
     minRatio: 1,
     tier: {
-      title: "World's Best Boss",
-      line: "Perfect. You've completed it, mate.",
+      title: 'Perfect Round',
+      line: 'Every answer correct. The black chair suits you.',
     },
   },
   {
     minRatio: 0.8,
     tier: {
-      title: 'Quiz Night Champion',
-      line: 'A Wernham Hogg masterclass. The black chair suits you.',
+      title: 'Quiz Champion',
+      line: 'A masterclass — you would hold your own on the show.',
     },
   },
   {
     minRatio: 0.6,
     tier: {
-      title: 'Regional Manager Material',
-      line: 'A solid round. One more rewatch and the trophy is yours.',
+      title: 'Solid Round',
+      line: 'A strong score. One more rewatch and the top tier is yours.',
     },
   },
   {
     minRatio: 0.4,
     tier: {
-      title: 'Office Junior',
-      line: "You know your way around Wernham Hogg, but there's room to grow.",
+      title: 'Getting There',
+      line: "You know your subject, but there's room to grow.",
     },
   },
   {
     minRatio: 0,
     tier: {
-      title: 'Work Experience',
-      line: 'Time for a rewatch of the Christmas specials.',
+      title: 'Time for a Rewatch',
+      line: 'A good excuse to go back and watch it all again.',
     },
   },
 ];

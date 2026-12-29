@@ -168,21 +168,24 @@ describe('quiz flow', () => {
 
 describe('tierFor', () => {
   it.each([
-    [10, "World's Best Boss"],
-    [9, 'Quiz Night Champion'],
-    [8, 'Quiz Night Champion'],
-    [7, 'Regional Manager Material'],
-    [6, 'Regional Manager Material'],
-    [5, 'Office Junior'],
-    [4, 'Office Junior'],
-    [3, 'Work Experience'],
-    [0, 'Work Experience'],
-  ])('score %i gets "%s"', (score, title) => {
+    [10, 'Perfect Round'],
+    [9, 'Quiz Champion'],
+    [8, 'Quiz Champion'],
+    [7, 'Solid Round'],
+    [6, 'Solid Round'],
+    [5, 'Getting There'],
+    [4, 'Getting There'],
+    [3, 'Time for a Rewatch'],
+    [0, 'Time for a Rewatch'],
+  ])('score %i out of 10 gets "%s"', (score, title) => {
     expect(tierFor(score, 10).title).toBe(title);
   });
 
-  it('does not divide by zero when there are no questions', () => {
-    expect(tierFor(0, 0).title).toBe('Work Experience');
+  it('works for quizzes with a different number of questions', () => {
+    expect(tierFor(12, 12).title).toBe('Perfect Round');
+    expect(tierFor(10, 12).title).toBe('Quiz Champion');
+    expect(tierFor(9, 12).title).toBe('Solid Round');
+    expect(tierFor(0, 0).title).toBe('Time for a Rewatch');
   });
 });
 

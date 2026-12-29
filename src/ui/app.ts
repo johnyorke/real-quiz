@@ -313,7 +313,7 @@ export class QuizApp {
       return this.quiz.intro;
     }
     const total = this.quiz.questions.length;
-    return `${total} ${total === 1 ? 'question' : 'questions'} on ${this.quiz.subject}, as put to ${this.quiz.expertName} on Celebrity Mastermind. Type your answers — close enough counts.`;
+    return `${total} ${total === 1 ? 'question' : 'questions'} on ${this.quiz.subject}, as put to ${this.quiz.expertName} on Mastermind. Type your answers — close enough counts.`;
   }
 
   private render(): void {

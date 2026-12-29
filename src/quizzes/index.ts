@@ -1,4 +1,5 @@
 import type { Quiz } from '../types';
+import { ONLY_FOOLS_AND_HORSES_QUIZ } from './only-fools-and-horses';
 import { THE_OFFICE_QUIZ } from './the-office';
 
 /**
@@ -9,6 +10,7 @@ import { THE_OFFICE_QUIZ } from './the-office';
  * `/games/real-quiz/<slug>/` for every registered quiz automatically.
  */
 export const QUIZZES: Record<string, Quiz> = {
+  [ONLY_FOOLS_AND_HORSES_QUIZ.id]: ONLY_FOOLS_AND_HORSES_QUIZ,
   [THE_OFFICE_QUIZ.id]: THE_OFFICE_QUIZ,
 };
 

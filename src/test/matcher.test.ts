@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ONLY_FOOLS_AND_HORSES_QUIZ } from '../quizzes/only-fools-and-horses';
 import { THE_OFFICE_QUIZ } from '../quizzes/the-office';
 import type { Question } from '../types';
 import {
@@ -139,5 +140,71 @@ describe('isAnswerCorrect — rejects wrong or empty answers', () => {
 
   it.each(wrong)('%s rejects "%s"', (id, answer) => {
     expect(isAnswerCorrect(question(id), answer)).toBe(false);
+  });
+});
+
+function ofahQuestion(id: string): Question {
+  const found = ONLY_FOOLS_AND_HORSES_QUIZ.questions.find(
+    (entry) => entry.id === id,
+  );
+  if (found === undefined) {
+    throw new Error(`Unknown Only Fools question: ${id}`);
+  }
+  return found;
+}
+
+describe('isAnswerCorrect — Only Fools and Horses accepts generous answers', () => {
+  const cases: Array<[string, string]> = [
+    ['grandad-actor', 'Lennard Pearce'],
+    ['grandad-actor', 'lennard pierce'],
+    ['grandad-actor', 'Pearce'],
+    ['margate-special', "The Jolly Boys' Outing"],
+    ['margate-special', 'jolly boys outing'],
+    ['margate-special', 'Jolly Boys'],
+    ['touch-of-glass-lords', 'Ridgemere'],
+    ['touch-of-glass-lords', 'Lord Ridgemere'],
+    ['touch-of-glass-lords', 'Ridgemere Hall'],
+    ['video-nasty-creature', 'Rhinoceros'],
+    ['video-nasty-creature', 'rhino'],
+    ['boycie-middle-name', 'Aubrey'],
+    ['boycie-middle-name', 'Aubrey Boyce'],
+    ['boycie-middle-name', 'Terence Aubrey Boyce'],
+    ['pamela-actress', 'Wanda Ventham'],
+    ['pamela-actress', 'Ventham'],
+    ['marble-arch', 'Marble Arch'],
+    ['marble-arch', 'Marble Arch at Dawn'],
+    ['shakespeare-play', 'As You Like It'],
+    ['shakespeare-play', 'as you like it'],
+    ['trigger-medal', 'Councillor Murray'],
+    ['trigger-medal', 'councilor murray'],
+    ['trigger-medal', 'Murray'],
+    ['goldrush', 'Goldrush'],
+    ['goldrush', 'Gold Rush'],
+    ['miami-open', 'Miami Open'],
+    ['miami-open', 'Miami'],
+    ['stolen-appliance', 'Microwave oven'],
+    ['stolen-appliance', 'microwave'],
+  ];
+
+  it.each(cases)('%s accepts "%s"', (id, answer) => {
+    expect(isAnswerCorrect(ofahQuestion(id), answer)).toBe(true);
+  });
+
+  const wrong: Array<[string, string]> = [
+    ['grandad-actor', 'Buster Merryfield'],
+    ['touch-of-glass-lords', 'Ridgeway'],
+    ['video-nasty-creature', 'Lion'],
+    ['boycie-middle-name', 'Boycie'],
+    ['pamela-actress', 'Pamela'],
+    ['marble-arch', 'Big Ben'],
+    ['shakespeare-play', 'Macbeth'],
+    ['trigger-medal', 'Trigger'],
+    ['goldrush', 'Who Wants to Be a Millionaire'],
+    ['miami-open', 'Wimbledon'],
+    ['stolen-appliance', 'Toaster'],
+  ];
+
+  it.each(wrong)('%s rejects "%s"', (id, answer) => {
+    expect(isAnswerCorrect(ofahQuestion(id), answer)).toBe(false);
   });
 });
